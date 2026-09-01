@@ -157,6 +157,12 @@ PRIMARY ladder: [skills/MASTER-ROUTING.md](skills/MASTER-ROUTING.md) · Full mat
 git clone https://github.com/zhaoxuya520/reverse-skill.git
 ```
 
+Install the **repository root** as one skill package. Do not install only the `skills/` subtree.
+
+The root contains `SKILL.md`, authoritative `RULES.md`, routing configuration, scenario skills, reports, and field-journal continuity.
+
+For Codex, point the skill installer at path `.` and name the installed skill `reverse-skill`.
+
 Then refresh the tool index per platform:
 
 | Platform | Command |
@@ -236,6 +242,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/verify-routin
 powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/smoke.ps1
 # 4. INDEX.md drift check (regenerate with extract-summaries.ps1 if dirty)
 powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/extract-summaries.ps1 -Check
+```
+
+On Linux and macOS, also run:
+
+```bash
+bash skills/scripts/test-package-layout.sh
+bash skills/scripts/test-routing.sh
+bash skills/scripts/test-bash-workflow.sh
 ```
 
 GitHub Actions CI runs all of the above on **Windows + Ubuntu** for every push/PR.

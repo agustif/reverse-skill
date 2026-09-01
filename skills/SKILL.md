@@ -4,6 +4,16 @@ description: Routes reverse engineering, exploitation, penetration testing, malw
 ---
 # Reverse Engineering Skills Master Control
 
+## Package integrity preflight
+
+Before routing, resolve this file's parent directory as `skills/` and its parent as the package root.
+
+Verify that `../RULES.md`, `config/routing.json`, `scripts/master-route.sh`, and `ops/scope-contract.md` exist.
+
+If `../RULES.md` is missing, stop. The installed artifact is an incomplete `skills/` subtree and lacks the authoritative policy boundary.
+
+Reinstall the repository root so the root `SKILL.md`, `RULES.md`, sidecars, and this router remain one package.
+
 本目录收录了一系列逆向工程相关的技能模块，每个子目录是一个独立模块，内含 `SKILL.md` 描述其适用场景、工具链和工作流程。
 
 ## CRITICAL: 路由执行契约（必须立即执行）

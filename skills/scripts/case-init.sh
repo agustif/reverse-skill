@@ -185,16 +185,30 @@ primary_id="R0"
 if [[ -f "$SCRIPT_DIR/master-route.sh" ]]; then
   set +e
   bash "$SCRIPT_DIR/master-route.sh" --hint "$HINT" --project-root "$PROJECT_ROOT" --out-dir "$ROUTE_TMP" >/dev/null 2>&1
+  route_exit=$?
   set -e
-  if [[ -f "$ROUTE_TMP/route-scope.md" ]]; then
-    rt="$(cat "$ROUTE_TMP/route-scope.md")"
-    if printf '%s\n' "$rt" | grep -Eq '^[[:space:]]*-[[:space:]]*primary_skill:[[:space:]]*skills/'; then
-      primary="$(printf '%s\n' "$rt" | grep -E '^[[:space:]]*-[[:space:]]*primary_skill:[[:space:]]*skills/' | head -1 | sed -E 's/.*skills\///' | tr -d '\r')"
-    fi
-    if printf '%s\n' "$rt" | grep -Eq '^[[:space:]]*-[[:space:]]*primary:[[:space:]]*'; then
-      primary_id="$(printf '%s\n' "$rt" | grep -E '^[[:space:]]*-[[:space:]]*primary:[[:space:]]*' | head -1 | sed -E 's/.*primary:[[:space:]]*//' | tr -d '\r')"
-    fi
+  route_scope="$ROUTE_TMP/route-scope.md"
+  if [[ $route_exit -ne 0 || ! -f "$route_scope" ]]; then
+    echo "Routing failed for hint '$HINT'; refusing to initialize a silently downgraded R0 case." >&2
+    rm -rf "$ROUTE_TMP"
+    exit 2
   fi
+
+  route_primary_skill="$(sed -nE 's/^[[:space:]]*-[[:space:]]*primary_skill:[[:space:]]*skills\/([^[:space:]]+)[[:space:]]*$/\1/p' "$route_scope" | sed -n '1p' | tr -d '\r')"
+  route_primary_id="$(sed -nE 's/^[[:space:]]*-[[:space:]]*primary:[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' "$route_scope" | sed -n '1p' | tr -d '\r')"
+
+  if [[ -z "$route_primary_skill" || -z "$route_primary_id" ]]; then
+    echo "Routing output is missing primary_skill or primary; refusing to initialize a silently downgraded R0 case." >&2
+    rm -rf "$ROUTE_TMP"
+    exit 2
+  fi
+
+  primary="$route_primary_skill"
+  primary_id="$route_primary_id"
+else
+  echo "Router is missing at $SCRIPT_DIR/master-route.sh; refusing to initialize an unverified R0 case." >&2
+  rm -rf "$ROUTE_TMP"
+  exit 2
 fi
 rm -rf "$ROUTE_TMP"
 

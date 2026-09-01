@@ -60,6 +60,7 @@ otool -L target
 ## 参考
 
 - `references/macho-triage.md`
+- `references/native-media-app-static-recovery.md`（Objective-C + Go + local HLS + FFmpeg media applications）
 - `../mobile-reverse/`（iOS） `../ghidra-reverse/` `../malware-analysis/`
 
 ## 路由上下文
