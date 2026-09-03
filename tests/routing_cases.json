@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "unknown local artifact",
+      "query": "Identify an artifact from this unknown file before deeper analysis.",
+      "expected_route_id": "artifact-triage"
+    },
+    {
+      "name": "binary version comparison",
+      "query": "Compare binary versions and map old offsets to new offsets.",
+      "expected_route_id": "binary-diff"
+    },
+    {
+      "name": "Android package",
+      "query": "Decompile an APK with jadx and inspect its manifest.",
+      "expected_route_id": "apk-reverse"
+    },
+    {
+      "name": "explicit Ghidra tool",
+      "query": "Analyze in Ghidra with the Ghidra decompiler.",
+      "expected_route_id": "ghidra-reverse"
+    },
+    {
+      "name": "JVM bytecode",
+      "query": "Decompile a Java archive with CFR from a .jar file.",
+      "expected_route_id": "managed-code"
+    },
+    {
+      "name": "WebAssembly module",
+      "query": "Analyze a WebAssembly module with wasm2wat and inspect WASM instructions.",
+      "expected_route_id": "managed-code"
+    },
+    {
+      "name": "offline firmware image",
+      "query": "Inspect this firmware image and identify firmware components offline.",
+      "expected_route_id": "firmware-reverse"
+    },
+    {
+      "name": "firmware update phrasing",
+      "query": "Inspect an unknown local firmware update image without executing it.",
+      "expected_route_id": "firmware-reverse"
+    },
+    {
+      "name": "protocol capture",
+      "query": "Reverse a protocol from this packet capture and recover field boundaries.",
+      "expected_route_id": "protocol-reverse"
+    },
+    {
+      "name": "suspected malware",
+      "query": "Analyze suspected malware from this suspicious executable and extract indicators.",
+      "expected_route_id": "malware-analysis"
+    },
+    {
+      "name": "digital forensics",
+      "query": "Reconstruct an incident from this memory dump and build a timeline.",
+      "expected_route_id": "digital-forensics"
+    },
+    {
+      "name": "source code audit",
+      "query": "Audit source code in this source repository with Semgrep.",
+      "expected_route_id": "code-audit"
+    },
+    {
+      "name": "software supply chain",
+      "query": "Audit dependencies from this SBOM with Syft and review build provenance.",
+      "expected_route_id": "supply-chain-security"
+    },
+    {
+      "name": "report as requested output",
+      "query": "Write a report from this report draft as the main requested output.",
+      "expected_route_id": "docs-generator"
+    }
+  ]
+}

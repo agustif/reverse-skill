@@ -1,0 +1,4 @@
+interface:
+  display_name: "Managed Code"
+  short_description: "Inspect JVM and WebAssembly artifacts offline"
+  default_prompt: "Use $managed-code to inspect this local JVM or WebAssembly artifact without executing it."

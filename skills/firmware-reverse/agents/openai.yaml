@@ -1,0 +1,4 @@
+interface:
+  display_name: "Firmware Reverse"
+  short_description: "Map firmware images through static analysis"
+  default_prompt: "Use $firmware-reverse to identify and map this local firmware image offline."

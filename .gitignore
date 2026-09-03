@@ -31,45 +31,35 @@ implementation-notes.md
 issues.json
 issues-index.txt
 
-# 测试案例（本地）
-测试案例/
-测试案例.zip
-
-# 工具索引（每台机器不同）
+# Machine-specific tool inventories
 skills/tool-index.md
 skills/tool-index.json
 
-# 本机就绪报告（含用户路径 / 客户端配置，不入库）
+# Local readiness reports may contain paths or client configuration
 LOCAL-READINESS.md
 
-# 编译产物
+# Build artifacts
 *.exe
 *.dll
 *.so
 *.dylib
 work/
 
-# 签名密钥（首次运行自动生成）
+# Signing keys
 skills/apk-reverse/debug.keystore
 *.keystore
 
-# Build artifacts
-burp-mcp-full/build/classes/
-burp-mcp-full/build/libs/
-burp-mcp-full/lib/
-burp-mcp-full/.gradle/
+# Compiled artifacts
 *.class
 *.jar
-!burp-mcp-full/build/libs/burp-mcp-full.jar
-!burp-mcp-full/gradle/wrapper/gradle-wrapper.jar
 
-# 已弃用
+# Deprecated local files
 BOOTSTRAP.md
 
-# 报告（防未脱敏泄漏）
+# Reports may contain unredacted evidence
 reports/
 
-# 运行产物 / 实验垃圾
+# Runtime and experiment artifacts
 master-route-*/
 **/master-route-*/
 mcps/

@@ -1,0 +1,10 @@
+* @agustif
+
+/SKILL.md @agustif
+/RULES.md @agustif
+/AGENTS.md @agustif
+/skills/SKILL.md @agustif
+/skills/config/routing.json @agustif
+/skills/ops/** @agustif
+/tests/** @agustif
+/.github/workflows/** @agustif

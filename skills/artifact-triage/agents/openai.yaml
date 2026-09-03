@@ -1,0 +1,4 @@
+interface:
+  display_name: "Artifact Triage"
+  short_description: "Safely inventory hostile local artifacts"
+  default_prompt: "Use $artifact-triage to inventory and assess this local artifact without extracting or executing it."

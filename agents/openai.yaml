@@ -1,0 +1,7 @@
+interface:
+  display_name: "Safe Reverse Engineering"
+  short_description: "Consent-gated, evidence-first artifact analysis"
+  default_prompt: "Use $reverse-skill to inspect this local artifact safely and report evidence, inferences, and limits."
+
+policy:
+  allow_implicit_invocation: false
